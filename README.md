@@ -1,6 +1,6 @@
 # Cause-specific mortality projection in West Kalimantan (Poisson log-bilinear Lee-Carter)
 
-Companion code of Pratiwi, Rahmawati, and Febrisutisyanto, "Cause-Specific Mortality Projection in West Kalimantan Using a Poisson Log-Bilinear Lee-Carter Model" (CAUCHY).
+The code of Pratiwi, Rahmawati, and Febrisutisyanto, "Cause-Specific Mortality Projection in West Kalimantan Using a Poisson Log-Bilinear Lee-Carter Model" (CAUCHY).
 
 ## Contents
 - `poisson_lc_4penyakit_revisi.R`  the complete analysis (base R only, no extra packages).
