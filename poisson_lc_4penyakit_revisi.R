@@ -2,7 +2,7 @@
 # POISSON LOG-BILINEAR LEE-CARTER MODEL FOR CAUSE-SPECIFIC MORTALITY
 # West Kalimantan, 2016-2025 (heart disease, stroke, cancer, kidney failure)
 # Code of: Pratiwi, Rahmawati, and Febrisutisyanto, "Cause-Specific Mortality
-# Projection in West Kalimantan Using a Poisson Log-Bilinear Lee-Carter Model".
+# Projection in West Kalimantan Using a Poisson Log-Bilinear Lee-Carter Model", CAUCHY.
 #
 # Base R only (R >= 4.0), no additional packages. Runtime about 3 minutes.
 # Input : data_simulated.csv (SIMULATED deaths with the structure of the BPJS Kesehatan data; see README.md)
@@ -441,8 +441,4 @@ if (png_ok) {
   lines(2025:2030, c(tot_th[10], tt), type = "b", pch = 19, lty = 2, lwd = 1.5, col = "#2ca02c", cex = 0.8)
   legend("topleft", c("Actual", "Base (no drift)", "RWD (sensitivity)", "Return to pre-2020 (illustrative)"), col = c("black", "#1f77b4", "#d62728", "#2ca02c"), pch = c(19, 18, 17, 19), lty = c(1, 1, 2, 2), lwd = 1.5, bty = "n", cex = 0.86); dev.off()
   pesan("Grafik disimpan di hasil_R/")
-} else pesan("Perangkat PNG tidak tersedia; grafik dilewati.")
-# =========================================================================
-# R12: VERSI PERANGKAT LUNAK
-# =========================================================================
-cat("\n", R.version.string, "\n"); pesan("SELESAI. Keluaran di folder hasil_R/")
+}
