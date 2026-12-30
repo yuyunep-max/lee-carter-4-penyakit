@@ -1,7 +1,7 @@
 # =========================================================================
 # POISSON LOG-BILINEAR LEE-CARTER MODEL FOR CAUSE-SPECIFIC MORTALITY
 # West Kalimantan, 2016-2025 (heart disease, stroke, cancer, kidney failure)
-# Companion code of: Pratiwi, Rahmawati, and Febrisutisyanto, "Cause-Specific Mortality
+# Code of: Pratiwi, Rahmawati, and Febrisutisyanto, "Cause-Specific Mortality
 # Projection in West Kalimantan Using a Poisson Log-Bilinear Lee-Carter Model", CAUCHY.
 #
 # Base R only (R >= 4.0), no additional packages. Runtime about 3 minutes.
