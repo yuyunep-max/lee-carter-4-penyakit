@@ -416,29 +416,37 @@ if (png_ok) {
   par(mai = c(0.45, 0.04, 0.05, 0.96)); zz <- seq(-4, 4, length.out = 41)
   image(1, zz, matrix(zz, 1), col = pal, axes = FALSE, xlab = "", ylab = ""); axis(4, at = c(-4, -2, 0, 2, 4), labels = c("-4 or less", "-2", "0", "2", "4 or more"), las = 1, cex.axis = 0.85)
   mtext("Deviance residual", side = 4, line = 4.5, cex = 0.9); box(); dev.off()
-  # Gambar 3: kappa dan ramalan (6,0 x 2,95 inci)
-  png("hasil_R/fig3_kappa_forecast.png", width = 6.0, height = 2.95, units = "in", res = 300, pointsize = 8.5)
-  par(mfrow = c(2, 4), cex = 1, mai = c(0.32, 0.56, 0.24, 0.05), omi = c(0.5, 0, 0, 0), mgp = c(1.7, 0.5, 0), tcl = -0.3)
+  # Gambar 3: kappa dan ramalan (4,92 x 2,6 inci, lebar sama dengan tampilan di naskah)
+  png("hasil_R/fig3_kappa_forecast.png", width = 4.92, height = 2.6, units = "in", res = 300, pointsize = 5.8)
+  par(mfrow = c(2, 4), cex = 1, mai = c(0.35, 0.4, 0.23, 0.04), omi = c(0.26, 0, 0, 0), mgp = c(3, 0.55, 0), tcl = -0.3)
   for (i in seq_len(nK)) { f <- FITS[[i]]; kt <- f$k; inc <- diff(kt); sg <- sd(inc); dr <- mean(inc); jk <- kombinasi$JK[i]; sd_h <- sg * sqrt(H + H^2 / length(inc))
-    plot(NA, xlim = c(2016, 2030), ylim = range(c(kt, kt[nT] - 1.96 * sd_h, kt[nT] + 1.96 * sd_h, kt[nT] + dr * H)), main = LAB[i], xlab = "", ylab = expression(kappa[t]), cex.main = 1.0, cex.lab = 1.0, cex.axis = 1.0, xaxt = "n", las = 1)
-    axis(1, c(2016, 2022, 2028), cex.axis = 1.0)
+    plot(NA, xlim = c(2016, 2030), ylim = range(c(kt, kt[nT] - 1.96 * sd_h, kt[nT] + 1.96 * sd_h, kt[nT] + dr * H)), xlab = "", ylab = "", axes = FALSE); box(lwd = 0.6, col = "grey35")
+    title(main = LAB[i], cex.main = 1.18, line = 0.4)
+    axis(1, c(2016, 2020, 2024, 2028), labels = FALSE, lwd = 0.6, col = "grey35"); mtext(c("2016", "2020", "2024", "2028"), side = 1, at = c(2016, 2020, 2024, 2028), line = 0.65, cex = 0.9)
+    axis(2, las = 1, cex.axis = 1.0, lwd = 0.6, col = "grey35"); mtext("Year", side = 1, line = 1.9, cex = 1.15); lh <- par("mai")[2] / par("mar")[2]; wy <- max(strwidth(axTicks(2), cex = 1.0, units = "inches")) / lh; mtext(expression(kappa[t]), side = 2, line = 0.55 + wy + 0.45, cex = 1.5)
     polygon(c(thn_proyeksi, rev(thn_proyeksi)), c(kt[nT] - 1.96 * sd_h, rev(kt[nT] + 1.96 * sd_h)), col = adjustcolor(warna[jk], 0.18), border = NA)
-    abline(v = 2025.5, lty = 3, col = "grey40"); abline(h = 0, lty = 3, col = "grey70")
-    lines(tahun, kt, type = "b", pch = 19, lwd = 1.4, col = warna[jk], cex = 0.7); lines(2025:2030, rep(kt[nT], 6), lwd = 1.8, col = warna[jk]); lines(2025:2030, c(kt[nT], kt[nT] + dr * H), lty = 2, lwd = 1.5, col = "grey30") }
+    abline(v = 2025.5, lty = 3, col = "grey55"); abline(h = 0, lty = 3, col = "grey75")
+    lines(tahun, kt, type = "o", pch = 19, lwd = 1.3, col = warna[jk], cex = 0.75); lines(2025:2030, rep(kt[nT], 6), lwd = 1.7, col = warna[jk]); lines(2025:2030, c(kt[nT], kt[nT] + dr * H), lty = 2, lwd = 1.3, col = "grey45") }
   par(fig = c(0, 1, 0, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), new = TRUE); plot(0, 0, type = "n", axes = FALSE, xlab = "", ylab = "", xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i")
-  text(0.5, 0.135, "Year", cex = 1.0); par(lend = "butt")
-  legend(x = 0.5, y = 0.05, xjust = 0.5, yjust = 0.5, horiz = TRUE, bty = "n", cex = 0.9, x.intersp = 0.5, seg.len = 2.0, legend = c("Males, base (no drift)", "Females, base (no drift)", "RWD (sensitivity)", "95% interval, base"),
-         col = c(warna["L"], warna["P"], "grey30", adjustcolor("grey50", 0.4)), lwd = c(1.8, 1.8, 1.5, 5), lty = c(1, 1, 2, 1)); dev.off()
-  # Gambar 4: skenario (4,5 x 2,75 inci)
-  png("hasil_R/fig4_scenarios.png", width = 4.5, height = 2.75, units = "in", res = 300, pointsize = 9)
-  par(mai = c(0.45, 0.88, 0.05, 0.08), mgp = c(1.8, 0.5, 0), tcl = -0.3)
-  tb <- colSums(SC[["base FALSE"]]); tr_ <- colSums(SC[["rwd FALSE"]]); tt <- colSums(SC[["ret FALSE"]]); yl <- range(0, tot_th, tb, tr_, tt); yl[2] <- yl[2] * 1.2
-  plot(tahun, tot_th, type = "n", xlim = c(2016, 2030), ylim = yl, xlab = "Year", ylab = "", cex.lab = 1.0, cex.axis = 0.9, las = 1)
-  mtext("Total recorded deaths\n(four causes, all ages)", side = 2, line = 4.2, cex = 0.9)
-  rect(2019.5, -1e6, 2024.5, 1e6, col = rgb(0.9, 0.6, 0.55, 0.25), border = NA); text(2021.3, yl[2] * 0.62, "2020-2024\nsurge", col = "#7b241c", cex = 0.9); grid(); abline(v = 2025.5, lty = 3, col = "grey40")
-  lines(tahun, tot_th, type = "b", pch = 19, lwd = 1.5, cex = 0.8)
-  lines(2025:2030, c(tot_th[10], tb), type = "b", pch = 18, lty = 1, lwd = 1.5, col = "#1f77b4", cex = 0.8); lines(2025:2030, c(tot_th[10], tr_), type = "b", pch = 17, lty = 2, lwd = 1.5, col = "#d62728", cex = 0.8)
-  lines(2025:2030, c(tot_th[10], tt), type = "b", pch = 19, lty = 2, lwd = 1.5, col = "#2ca02c", cex = 0.8)
-  legend("topleft", c("Actual", "Base (no drift)", "RWD (sensitivity)", "Return to pre-2020 (illustrative)"), col = c("black", "#1f77b4", "#d62728", "#2ca02c"), pch = c(19, 18, 17, 19), lty = c(1, 1, 2, 2), lwd = 1.5, bty = "n", cex = 0.86); dev.off()
+  lg <- c("Males, base (no drift)", "Females, base (no drift)", "RWD (sensitivity)", "95% interval, base"); lc <- c(warna["L"], warna["P"], "grey45", adjustcolor("grey50", 0.4)); lw <- c(2.2, 2.2, 1.8, 6); lt <- c(1, 1, 2, 1)
+  par(lend = "butt"); sm <- 0.04; gp <- 0.008; eg <- 0.03; cx <- 1.25   # legenda satu baris, huruf diturunkan hanya bila tidak muat
+  totw <- function(cx) sum(sm + gp + strwidth(lg, cex = cx, units = "user")) + eg * 3
+  while (totw(cx) > 0.985) cx <- cx - 0.01
+  tw <- strwidth(lg, cex = cx, units = "user"); x0 <- 0.5 - totw(cx) / 2
+  for (k in 1:4) { segments(x0, 0.04, x0 + sm, 0.04, col = lc[k], lwd = lw[k], lty = lt[k]); text(x0 + sm + gp, 0.04, lg[k], adj = c(0, 0.5), cex = cx); x0 <- x0 + sm + gp + tw[k] + eg }
+  dev.off()
+  # Gambar 4: skenario (lebar 3,15 inci = ukuran tampilan di naskah)
+  png("hasil_R/fig4_scenarios.png", width = 3.15, height = 2.3, units = "in", res = 300, pointsize = 6.0)
+  par(mai = c(0.38, 0.68, 0.03, 0.05), mgp = c(1.6, 0.4, 0), tcl = -0.25)
+  tb <- colSums(SC[["base FALSE"]]); tr_ <- colSums(SC[["rwd FALSE"]]); tt <- colSums(SC[["ret FALSE"]]); yl <- range(0, tot_th, tb, tr_, tt); yl[2] <- yl[2] * 1.42
+  plot(tahun, tot_th, type = "n", xlim = c(2016, 2030), ylim = yl, xlab = "", ylab = "", axes = FALSE)
+  axis(1, seq(2016, 2030, 2), labels = FALSE, lwd = 0.6, col = "grey35"); mtext(seq(2016, 2030, 2), side = 1, at = seq(2016, 2030, 2), line = 0.5, cex = 0.9)
+  axis(2, las = 1, cex.axis = 1.0, lwd = 0.6, col = "grey35"); box(lwd = 0.6, col = "grey35")
+  mtext("Year", side = 1, line = 1.7, cex = 1.3); mtext("Total recorded deaths\n(four causes, all ages)", side = 2, line = 3.5, cex = 1.2)
+  rect(2019.5, -1e6, 2024.5, 1e6, col = rgb(0.9, 0.6, 0.55, 0.25), border = NA); text(2021.3, yl[2] * 0.55, "2020-2024\nsurge", col = "#7b241c", cex = 1.0); grid(); abline(v = 2025.5, lty = 3, col = "grey55")
+  lines(tahun, tot_th, type = "b", pch = 19, lwd = 1.3, cex = 0.75)
+  lines(2025:2030, c(tot_th[10], tb), type = "b", pch = 18, lty = 1, lwd = 1.3, col = "#1f77b4", cex = 0.75); lines(2025:2030, c(tot_th[10], tr_), type = "b", pch = 17, lty = 2, lwd = 1.3, col = "#d62728", cex = 0.75)
+  lines(2025:2030, c(tot_th[10], tt), type = "b", pch = 19, lty = 2, lwd = 1.3, col = "#2ca02c", cex = 0.75)
+  legend("topleft", c("Actual", "Base (no drift)", "RWD (sensitivity)", "Return to pre-2020 (illustrative)"), col = c("black", "#1f77b4", "#d62728", "#2ca02c"), pch = c(19, 18, 17, 19), lty = c(1, 1, 2, 2), lwd = 1.3, bty = "n", cex = 0.95, y.intersp = 0.95); dev.off()
   pesan("Grafik disimpan di hasil_R/")
 }
